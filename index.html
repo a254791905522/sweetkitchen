@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Kitchen Hidden Object · Hidden Object Puzzle Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #2c221c;
+            background-image:
+                radial-gradient(ellipse 90% 70% at 50% -10%, rgba(212, 165, 116, 0.35), transparent 50%),
+                radial-gradient(ellipse 50% 40% at 0% 100%, rgba(107, 143, 113, 0.2), transparent 45%),
+                radial-gradient(ellipse 45% 35% at 100% 60%, rgba(196, 92, 62, 0.15), transparent 40%),
+                linear-gradient(175deg, #1a1410 0%, #2c221c 45%, #352a22 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+            color: #ede6df;
+        }
+
+        .steam {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.12;
+            background-image:
+                radial-gradient(ellipse 200px 120px at 20% 30%, rgba(255, 255, 255, 0.4) 0%, transparent 70%),
+                radial-gradient(ellipse 180px 100px at 70% 20%, rgba(255, 255, 255, 0.35) 0%, transparent 65%),
+                radial-gradient(ellipse 160px 90px at 50% 50%, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+        }
+
+        .tile-hint {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 22%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.06;
+            background-image:
+                repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(255, 248, 240, 0.5) 18px, rgba(255, 248, 240, 0.5) 19px),
+                repeating-linear-gradient(0deg, transparent, transparent 18px, rgba(255, 248, 240, 0.5) 18px, rgba(255, 248, 240, 0.5) 19px);
+            mask-image: linear-gradient(to top, black, transparent);
+        }
+
+        .container {
+            background: linear-gradient(165deg, rgba(55, 44, 36, 0.96) 0%, rgba(38, 30, 25, 0.98) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid rgba(212, 165, 116, 0.28);
+            box-shadow:
+                0 0 0 1px rgba(255, 245, 235, 0.06) inset,
+                0 24px 56px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(196, 92, 62, 0.08);
+            max-width: 600px;
+            width: 100%;
+            padding: 42px 38px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-icon {
+            width: 104px;
+            height: 104px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            line-height: 1;
+            background: linear-gradient(145deg, rgba(107, 143, 113, 0.35) 0%, rgba(196, 92, 62, 0.2) 100%);
+            border: 2px solid rgba(212, 165, 116, 0.45);
+            border-radius: 22px;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35), 0 0 20px rgba(212, 165, 116, 0.12);
+        }
+
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.95rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+            line-height: 1.15;
+            color: #fff8f0;
+        }
+
+        h1 .accent {
+            background: linear-gradient(105deg, #f0c995 0%, #e8a87c 40%, #8fbc8f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #c4b5a8;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            background: rgba(107, 143, 113, 0.22);
+            border: 1px solid rgba(143, 188, 143, 0.4);
+            color: #c8e0c8;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .description {
+            text-align: left;
+            color: #bfb3a8;
+            line-height: 1.8;
+            font-size: 0.97rem;
+            margin-bottom: 22px;
+        }
+
+        .description strong {
+            color: #f2ebe4;
+            font-weight: 700;
+        }
+
+        .recipe-card {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 165, 116, 0.22);
+            border-left: 4px solid #c45c3e;
+            padding: 20px 22px;
+            margin-bottom: 24px;
+        }
+
+        .recipe-card h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e8b87a;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+        }
+
+        .recipe-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .recipe-card li {
+            color: #bfb3a8;
+            padding: 6px 0 6px 26px;
+            position: relative;
+            font-size: 0.93rem;
+            line-height: 1.55;
+        }
+
+        .recipe-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #8fbc8f;
+            font-weight: 700;
+            font-size: 0.85em;
+        }
+
+        .features {
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .features h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: #d4a574;
+            letter-spacing: 0.03em;
+            margin-bottom: 12px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            color: #bfb3a8;
+            padding: 8px 0 8px 28px;
+            position: relative;
+            font-size: 0.94rem;
+            line-height: 1.58;
+        }
+
+        .features li::before {
+            content: "◇";
+            position: absolute;
+            left: 0;
+            color: #c45c3e;
+            font-size: 0.75em;
+            top: 10px;
+        }
+
+        .app-store-button {
+            display: inline-block;
+            background: linear-gradient(145deg, #c45c3e 0%, #9a3d28 100%);
+            color: #fff;
+            padding: 15px 36px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Source Sans 3', sans-serif;
+            letter-spacing: 0.02em;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(255, 200, 160, 0.25);
+            box-shadow: 0 10px 28px rgba(196, 92, 62, 0.4);
+        }
+
+        .app-store-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(196, 92, 62, 0.5);
+            color: #fff;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 165, 116, 0.18);
+            font-size: 0.85rem;
+            color: #8a7d72;
+            font-weight: 600;
+        }
+
+        .footer a {
+            color: #e8b87a;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+            color: #f0c995;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.62rem; }
+            .container { padding: 30px 20px; }
+            .game-icon { width: 90px; height: 90px; font-size: 42px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="steam" aria-hidden="true"></div>
+    <div class="tile-hint" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="game-icon" role="img" aria-label="Kitchen hidden object">🧁</div>
+        <h1><span class="accent">Sweet Kitchen</span> Hidden Object</h1>
+        <p class="subtitle">Find every item before the timer runs out</p>
+
+        <div class="badges">
+            <span class="badge">Free</span>
+            <span class="badge">Hidden object</span>
+            <span class="badge">iPhone &amp; iPad</span>
+            <span class="badge">4+</span>
+        </div>
+
+        <div class="description">
+            <p>Step into <strong>beautifully detailed kitchen scenes</strong> where dozens of objects are tucked into every corner. <strong>Sweet Kitchen Hidden Object</strong> is a calm but focused puzzle game: scan the room, trust your eyes, and tick every item off your list. Each stage hides <strong>29 to 32 objects</strong>—and you have <strong>five minutes</strong> to find them all.</p>
+            <p style="margin-top: 14px;">The faster and more accurately you finish, the <strong>better your star rating</strong>. Levels unlock as you progress, so there is always a new countertop, shelf, or nook to explore. Easy controls and smooth level selection make it a great fit for <strong>hidden object fans of any age</strong> who want to relax, concentrate, and enjoy a little sweet challenge in every kitchen.</p>
+        </div>
+
+        <div class="recipe-card">
+            <h3>How a level works</h3>
+            <ul>
+                <li>Open a handcrafted kitchen scene filled with rich visuals.</li>
+                <li>Study the list and locate every hidden object in the room.</li>
+                <li>Beat the five-minute clock to clear the stage.</li>
+                <li>Earn stars from your time and accuracy—then unlock what is next.</li>
+            </ul>
+        </div>
+
+        <div class="features">
+            <h3>Why players keep coming back</h3>
+            <ul>
+                <li><strong>Timer-based stars</strong> reward sharp observation and clean runs.</li>
+                <li><strong>Progressive unlocks</strong> keep the difficulty curve satisfying.</li>
+                <li><strong>Intuitive touch controls</strong> built for phone and tablet play.</li>
+                <li><strong>Puzzle category comfort</strong>—no rush beyond the clock you see on screen.</li>
+                <li>Ideal if you enjoy <strong>seek-and-find games</strong>, cozy scenes, and replaying for a perfect score.</li>
+            </ul>
+        </div>
+
+        <a href="https://apps.apple.com/us/app/sweet-kitchen-hidden-object/id1030288832?uo=4" class="app-store-button" target="_blank" rel="noopener noreferrer">
+            Download on the App Store
+        </a>
+
+        <div class="footer">
+            <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; Sweet Kitchen Hidden Object
+        </div>
+    </div>
+</body>
+
+</html>

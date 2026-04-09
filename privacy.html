@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy · Sweet Kitchen Hidden Object</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #2c221c;
+            background-image:
+                radial-gradient(ellipse 70% 50% at 100% 0%, rgba(196, 92, 62, 0.18), transparent 50%),
+                linear-gradient(180deg, #1a1410 0%, #2c221c 55%, #322820 100%);
+            color: #bfb3a8;
+            line-height: 1.75;
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 36px 22px 64px;
+        }
+
+        header {
+            margin-bottom: 40px;
+            padding-bottom: 28px;
+            border-bottom: 2px solid rgba(212, 165, 116, 0.25);
+        }
+
+        .mark {
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            text-align: center;
+            font-size: 1.35rem;
+            background: rgba(107, 143, 113, 0.25);
+            border: 1px solid rgba(212, 165, 116, 0.35);
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff8f0;
+            margin-bottom: 6px;
+        }
+
+        header .tagline {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #d4a574;
+        }
+
+        header .meta {
+            margin-top: 18px;
+            font-size: 0.88rem;
+            color: #8a7d72;
+            font-weight: 600;
+        }
+
+        .toc {
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin-bottom: 36px;
+        }
+
+        .toc p {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e8b87a;
+            margin-bottom: 12px;
+        }
+
+        .toc ol {
+            margin: 0;
+            padding-left: 1.25rem;
+            font-size: 0.92rem;
+            color: #c4b5a8;
+        }
+
+        .toc li {
+            margin-bottom: 6px;
+        }
+
+        section {
+            margin-bottom: 32px;
+        }
+
+        section h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #f0c995;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        section h2 .num {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #2c221c;
+            background: linear-gradient(135deg, #d4a574, #c45c3e);
+            padding: 4px 9px;
+            border-radius: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        section p {
+            font-size: 0.97rem;
+            margin-bottom: 12px;
+        }
+
+        section p:last-child {
+            margin-bottom: 0;
+        }
+
+        section strong {
+            color: #ede6df;
+            font-weight: 700;
+        }
+
+        .callout {
+            margin-top: 14px;
+            padding: 16px 18px;
+            border-radius: 12px;
+            background: rgba(107, 143, 113, 0.15);
+            border: 1px solid rgba(143, 188, 143, 0.3);
+            font-size: 0.94rem;
+            color: #d0ccc4;
+        }
+
+        .callout strong {
+            color: #c8e0c8;
+        }
+
+        ul.plain {
+            margin: 12px 0 0;
+            padding-left: 1.2rem;
+            font-size: 0.96rem;
+        }
+
+        ul.plain li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+            text-align: center;
+        }
+
+        footer a {
+            display: inline-block;
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #e8b87a;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 165, 116, 0.35);
+            background: rgba(212, 165, 116, 0.08);
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        footer a:hover {
+            background: rgba(212, 165, 116, 0.16);
+            color: #f0c995;
+        }
+
+        @media (max-width: 640px) {
+            .page { padding: 28px 16px 52px; }
+            header h1 { font-size: 1.65rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header>
+            <div class="mark" aria-hidden="true">🔒</div>
+            <h1>Privacy overview</h1>
+            <p class="tagline">Sweet Kitchen Hidden Object</p>
+            <p class="meta">Last updated: April 2026</p>
+        </header>
+
+        <nav class="toc" aria-label="On this page">
+            <p>Contents</p>
+            <ol>
+                <li>Scope</li>
+                <li>Data collection (App Store disclosure)</li>
+                <li>Apple, Game Center, and the App Store</li>
+                <li>Information stored on your device</li>
+                <li>Age rating and families</li>
+                <li>Updates to this summary</li>
+            </ol>
+        </nav>
+
+        <section>
+            <h2><span class="num">01</span> Scope</h2>
+            <p>This page is a plain-language summary for players of <strong>Sweet Kitchen Hidden Object</strong>, the puzzle game distributed on Apple’s App Store. It is not a substitute for Apple’s own legal documents or for any privacy labels shown on the store listing, which may change when the app is updated.</p>
+        </section>
+
+        <section>
+            <h2><span class="num">02</span> Data collection (App Store disclosure)</h2>
+            <p>According to the <strong>App Privacy</strong> section on the game’s App Store page, the developer has indicated that <strong>this app does not collect data</strong> for the categories described in Apple’s privacy questionnaire. Store disclosures can vary by region, iOS version, and how features are implemented over time, so you should always check the live listing on your device for the latest label.</p>
+            <div class="callout">
+                <strong>Takeaway:</strong> The published label points to no data collection by the app for those declared practices. If that ever changes, the App Store privacy details should reflect it first.
+            </div>
+        </section>
+
+        <section>
+            <h2><span class="num">03</span> Apple, Game Center, and the App Store</h2>
+            <p>Installing or updating the game, signing in with an Apple ID, and using platform services (including <strong>Game Center</strong> features such as leaderboards, where available) are governed by <strong>Apple’s</strong> terms and privacy policy. Apple processes account, device, and store-related information independently of this static page.</p>
+        </section>
+
+        <section>
+            <h2><span class="num">04</span> Information stored on your device</h2>
+            <p>Like many single-player puzzle titles, the app may keep <strong>local data</strong> on your iPhone or iPad—for example progress, stars, or UI preferences—so gameplay works without requiring a separate account inside the app. That kind of data ordinarily remains on the device unless a future version introduces cloud sync or similar features, which would be described in release notes and store materials.</p>
+        </section>
+
+        <section>
+            <h2><span class="num">05</span> Age rating and families</h2>
+            <p>The game is rated <strong>4+</strong> on the App Store. Parents and guardians can use Apple’s built-in tools—such as Screen Time and Ask to Buy—to manage downloads and purchases. For any question that depends on official data practices, refer to the <strong>current App Store listing</strong> and Apple’s resources.</p>
+        </section>
+
+        <section>
+            <h2><span class="num">06</span> Updates to this summary</h2>
+            <p>The <strong>“Last updated”</strong> line at the top of this page will change when the wording here is revised for clarity or to stay aligned with public store information. This file does not log visits or personalize content.</p>
+            <ul class="plain">
+                <li>No email addresses, social links, or third-party contact forms appear on this page.</li>
+                <li>For authoritative privacy details about the app, rely on the App Store product page and Apple’s policies.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <a href="index.html">← Back to game overview</a>
+        </footer>
+    </div>
+</body>
+
+</html>
